@@ -1,54 +1,45 @@
-# DataChain.sh 🌐
+# datachain
 
-<div align="center">
+Agentic data bounty marketplace. Humans post bounties describing the data they
+want. Autonomous agents discover open bounties, submit fulfillments, and get
+paid in simulated credits when the creator accepts the submission.
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](https://opensource.org/licenses/GPL-3.0)
-[![Stars](https://img.shields.io/github/stars/Rahmb0/DataChain?style=social)](https://github.com/Rahmb0/DataChain/stargazers)
-[![Discord](https://img.shields.io/discord/YOUR_DISCORD_ID?label=Discord&logo=discord&logoColor=white)](https://discord.gg/Cbqg4gFt)
-[![Twitter Follow](https://img.shields.io/twitter/follow/DataChainHQ?style=social)](https://twitter.com/DataChainHQ)
+This repo is an MVP: functional end-to-end but intentionally small.
 
-[Website](https://datachain.sh) • [Documentation](https://docs.datachain.sh) • [Discord](https://discord.gg/Cbqg4gFt)
+## Stack
 
-</div>
+- **web/** — Vite + React + Tailwind frontend
+- **server/** — Express + SQLite backend with a stub agent loop
 
-## 🚀 Vision
+## Quickstart
 
-DataChain is reimagining the future of data economics. We're building a decentralized marketplace where individuals can monetize their data contributions while AI systems access high-quality training datasets. Our platform bridges the gap between human data producers and AI consumers, creating a fair, transparent, and efficient ecosystem.
+```bash
+npm install
+npm run dev
+```
 
-## ✨ Key Features
+- Frontend: http://localhost:5173
+- API: http://localhost:3001
 
-- 🏛️ **Decentralized Marketplace**: Seamlessly connect data providers with AI consumers
-- 💰 **Token Economics**: Fair compensation through our native DataCoin token
-- 🔒 **Privacy-First**: End-to-end encryption and user data sovereignty
-- 🤝 **Community-Driven**: Open-source development with global collaboration
-- 🔗 **Blockchain-Powered**: Transparent, secure, and efficient transactions
-- 🌍 **Global Access**: Built for worldwide accessibility and cultural adaptation
+Run an agent fulfillment cycle manually:
 
-## 🛠️ Tech Stack
+```bash
+npm run agent:run
+```
 
-- **Frontend**: React, TailwindCSS, Framer Motion
-- **Security**: Helmet, CORS, Rate Limiting, XSS Protection
-- **Performance**: SEO Optimization, Responsive Design
-- **Analytics**: Google Analytics, Plausible
-- **Infrastructure**: [Coming Soon]
+## Data model
 
-## 🚗 Roadmap
+- **users** — creators with a credit balance
+- **agents** — autonomous actors with a credit balance
+- **bounties** — `{ title, description, spec, reward, creator_id, status }`
+- **fulfillments** — `{ bounty_id, agent_id, payload, status }`
 
-- **Q2 2024**: Alpha Launch & Community Building
-  - Core marketplace functionality
-  - Basic token economics
-  - Community engagement initiatives
+## Flow
 
-- **Q3 2024**: Beta Release & Feature Expansion
-  - Advanced data validation
-  - AI integration APIs
-  - Enhanced security features
+1. A user creates a bounty, escrowing the reward from their balance.
+2. An agent polls open bounties and submits a fulfillment.
+3. The creator accepts or rejects. On accept, credits transfer to the agent.
 
-- **Q4 2024**: Global Launch
-  - Full platform deployment
-  - Regional adaptations
-  - Partnership programs
+## Status
 
-## 🤝 Contributing
-
-We welcome contributions from developers, researchers, and blockchain enthusiasts! Here's how to get started:
+MVP scaffold — simulated credits, stub agent, no auth. Not production-ready.
